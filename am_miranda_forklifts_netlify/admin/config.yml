@@ -1,0 +1,42 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "uploads"
+public_folder: "/uploads"
+
+collections:
+  - name: "settings"
+    label: "Settings"
+    files:
+      - file: "data/site-settings.json"
+        label: "Site Settings"
+        name: "site_settings"
+        fields:
+          - {label: "site_title_en", name: "site_title_en", widget: "string"}
+          - {label: "site_title_es", name: "site_title_es", widget: "string"}
+          - {label: "hero_title_en", name: "hero_title_en", widget: "string"}
+          - {label: "hero_title_es", name: "hero_title_es", widget: "text"}
+          - {label: "contact_address", name: "contact_address", widget: "string"}
+          - {label: "contact_phone1", name: "contact_phone1", widget: "string"}
+          - {label: "contact_phone2", name: "contact_phone2", widget: "string"}
+
+  - name: "forklifts"
+    label: "Forklifts"
+    folder: "data/forklifts"
+    create: true
+    slug: "{{slug}}"
+    extension: ".json"
+    fields:
+      - {label: "Title (EN)", name: "title_en", widget: "string"}
+      - {label: "Title (ES)", name: "title_es", widget: "string"}
+      - {label: "Brand", name: "brand", widget: "string"}
+      - {label: "Price", name: "price", widget: "string"}
+      - {label: "Year", name: "year", widget: "string"}
+      - {label: "Capacity (lbs)", name: "capacity", widget: "string"}
+      - {label: "Fuel", name: "fuel", widget: "select", options: ["Diesel","Electric","Gas/LPG"]}
+      - {label: "Location", name: "location", widget: "string", default: "Irving, TX"}
+      - {label: "Contact Email", name: "contact", widget: "string"}
+      - {label: "Description (EN)", name: "desc_en", widget: "text"}
+      - {label: "Description (ES)", name: "desc_es", widget: "text"}
+      - {label: "Images", name: "image", widget: "list", allow_add: true, field: {label: "Image", name: "image", widget: "image"}}
